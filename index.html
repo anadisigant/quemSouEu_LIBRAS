@@ -6,6 +6,17 @@
     <meta name="theme-color" content="#51217E">
     <meta name="description" content="Material complementar em Libras para o jogo físico Quem Sou Eu? — Arquitetura de Computadores.">
     <title>Quem sou eu? | Arquitetura de Computadores em Libras</title>
+    <script>
+      // Inicie a conexão com o provedor antes de carregar a interface.
+      if (new URLSearchParams(location.search).has('video') || new URLSearchParams(location.search).has('cartao') || new URLSearchParams(location.search).has('tipo')) {
+        document.documentElement.classList.add('direct-request');
+        for (const origin of ['https://drive.google.com', 'https://accounts.google.com', 'https://www.gstatic.com']) {
+          const link = document.createElement('link');
+          link.rel = 'preconnect'; link.href = origin;
+          document.head.appendChild(link);
+        }
+      }
+    </script>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -372,6 +383,7 @@
               title="Reprodutor de vídeo em Libras"
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               allowfullscreen
+              loading="eager"
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
           </div>
@@ -388,6 +400,8 @@
           </div>
 
           <div class="player-actions">
+            <a class="btn btn-ghost video-return" href="./#videos">Voltar aos vídeos</a>
+            <button id="fullscreen-video" class="btn btn-primary" type="button" hidden>Tela cheia</button>
             <a id="external" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" hidden>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
@@ -507,13 +521,17 @@
     <script defer src="icons.js"></script>
     <script defer src="qr.js"></script>
     <script defer src="script.js"></script>
-    <script defer src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>
-      window.addEventListener('DOMContentLoaded', function () {
-        if (window.VLibras && window.VLibras.Widget) {
-          new window.VLibras.Widget('https://vlibras.gov.br/app');
-        }
-      });
+      // VLibras continua na biblioteca; não disputa a conexão com o vídeo direto.
+      if (!document.documentElement.classList.contains('direct-request')) {
+        const widget = document.createElement('script');
+        widget.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+        widget.async = true;
+        widget.onload = function () {
+          if (window.VLibras && window.VLibras.Widget) new window.VLibras.Widget('https://vlibras.gov.br/app');
+        };
+        document.body.appendChild(widget);
+      }
     </script>
   </body>
 </html>
