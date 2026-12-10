@@ -2003,152 +2003,20 @@ summary:focus-visible {
 .video-viewport .video-alert { color: #25223a; flex: 0 0 auto; margin: 0; border-radius: 0; padding: 6px 10px; font-size: .8rem; }
 .video-container:fullscreen { width: 100%; height: 100%; background: #000; margin: 0; border: 0; border-radius: 0; }
 
-
-/* ========================================
-   PLAYER MINIMALISTA — MODO CINEMA
-======================================== */
-
-body.video-viewport {
-  background: #000;
-  color: #fff;
-  margin: 0;
-  padding: 0;
+/* Player local: controles fora da imagem, inclusive em tela cheia. */
+.video-viewport, .video-viewport .player-card { background: #000; }
+.video-viewport .video-container, .video-container:fullscreen {
+  display: flex; flex-direction: column; background: #000; overflow: hidden;
 }
-
-.video-viewport .player-card {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  background: #000;
-  padding: 0;
-  gap: 0;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* Oculta elementos desnecessários */
-
-.video-viewport .topbar,
-.video-viewport .footer,
-.video-viewport .detail-topbar,
-.video-viewport .player-meta-row,
-.video-viewport .detail-heading,
-.video-viewport .detail-instruction,
-.video-viewport .card-cue,
-.video-viewport .answer-spoiler,
-.video-viewport .board-reminder {
-  display: none !important;
-}
-
-/* Vídeo */
-
-.video-viewport .video-container {
-  position: relative;
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  background: #000;
-}
-
-.video-viewport #video-player {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* Barra de controles */
-
-.video-viewport .player-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #000;
-  border: none;
-  margin: 0;
-  padding: 8px 16px;
-  padding-bottom: max(
-    8px,
-    env(safe-area-inset-bottom)
-  );
-}
-
-.video-viewport .player-actions .btn {
-  background: transparent;
-  color: #ddd;
-  border: none;
-  box-shadow: none;
-  font-size: 13px;
-  font-weight: 500;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 6px;
-}
-
-.video-viewport .player-actions .btn:hover {
-  background: #222;
-  color: #fff;
-}
-
-.video-viewport .player-actions .btn:focus-visible {
-  outline: 2px solid #c7a5f0;
-  outline-offset: 2px;
-}
-
-/* Controles auxiliares somente em caso de aviso */
-
-.video-viewport #external,
-.video-viewport #reload-video {
-  display: none;
-}
-
-.video-viewport:has(
-  #video-fallback-alert.is-warning:not([hidden])
-) #external:not([hidden]),
-
-.video-viewport:has(
-  #video-fallback-alert.is-warning:not([hidden])
-) #reload-video:not([hidden]) {
-  display: inline-flex;
-}
-
-/* Carregamento discreto */
-
-.video-viewport .video-loading {
-  background: #000;
-  color: #aaa;
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.video-viewport .spinner {
-  width: 24px;
-  height: 24px;
-  border-width: 2px;
-}
-
-/* Avisos somente quando necessários */
-
-.video-viewport .video-alert:not(.is-warning) {
-  display: none;
-}
-
-/* Tela cheia */
-
-.video-container:fullscreen {
-  width: 100%;
-  height: 100%;
-  background: #000;
-  border: none;
-  border-radius: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-viewport .spinner {
-    animation: none;
-  }
-}
+#video-player { display: block; flex: 1 1 0; min-height: 0; width: 100%; height: 0; object-fit: contain; background: #000; }
+.native-controls { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; background: #171717; color: white; }
+.native-controls input { flex: 1 1 90px; min-width: 60px; accent-color: #c7a5f0; }
+.native-controls button, .native-controls select { color: white; background: #262626; border: 1px solid #777; border-radius: 5px; padding: 6px 9px; min-height: 44px; font: inherit; font-size: .85rem; }
+.native-controls span { font-size: .75rem; white-space: nowrap; }
+.native-controls :focus-visible { outline: 2px solid #c7a5f0; outline-offset: 2px; }
+.native-exit { display: none; }
+.video-container:fullscreen .native-exit { display: inline-block; }
+.video-viewport .player-actions { background: #000; color: white; justify-content: space-between; flex-wrap: wrap; }
+.video-viewport .player-actions .btn { background: transparent; color: white; border: 1px solid #555; box-shadow: none; }
+.video-viewport .video-loading { background: #000; }
+@media (prefers-reduced-motion: reduce) { .video-viewport .spinner { animation: none; } }
