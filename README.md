@@ -7,8 +7,8 @@ Site educacional estático de apoio ao jogo físico de associação de cartões 
 
 ## Estrutura do projeto
 
-- `index.html`: página principal com navegação (*Início*, *Como jogar*, *Vídeos em Libras*, *Sobre o projeto*, *Cartões 7 × 7 cm*, *QR Codes*), reprodutor focado via link direto/QR Code e widget complementar do VLibras.
-- `cartoes.html`: página pronta para impressão dos cartões físicos em **7 cm × 7 cm** com os 30 QR Codes já incorporados, além de cartões de *Imagem*, *Categoria* e *Versos de conferência*.
+- `index.html`: página principal com navegação (_Início_, _Como jogar_, _Vídeos em Libras_, _Sobre o projeto_, _Cartões 7 × 7 cm_, _QR Codes_), reprodutor focado via link direto/QR Code e widget complementar do VLibras.
+- `cartoes.html`: página pronta para impressão dos cartões físicos em **7 cm × 7 cm** com os 30 QR Codes já incorporados, além de cartões de _Imagem_, _Categoria_ e _Versos de conferência_.
 - `professor.html` e `professor.js`: central para visualizar os 30 QR Codes, baixar individualmente (`nome-01.png`, `descricao-01.png`, `uso-01.png` ou `.svg`), baixar todos em `.zip`, imprimir etiquetas (`7 × 7 cm`) e atualizar `videos.js`.
 - `qr_codes/`: pasta com os **30 QR Codes em PNG e SVG** já gerados para `https://anadisigant.github.io/quemSouEu_LIBRAS/?video=...`.
 - `videos.js`: base centralizada com a URL pública padrão, os 10 componentes e os **30 vídeos em Libras** distribuídos em **Nome**, **Descrição** e **Uso**.
@@ -31,13 +31,11 @@ Links antigos no formato `?cartao=01&tipo=nome` e `?cartao=01&tipo=funcao` tamb�
 ## Publicação e testes
 
 1. Ative o **GitHub Pages** no repositório `anadisigant/quemSouEu_LIBRAS` (branch `main`, pasta `/ (root)`).
-2. Ao testar em aba anônima no endereço publicado, confirme que todos os 30 vídeos do Google Drive estão liberados para *"Qualquer pessoa com o link pode visualizar"*.
+2. Ao testar em aba anônima no endereço publicado, confirme que todos os 30 vídeos do Google Drive estão liberados para _"Qualquer pessoa com o link pode visualizar"_.
 3. Para imprimir os cartões ou etiquetas em **7 cm × 7 cm** a partir de `cartoes.html` ou `professor.html`, mantenha a escala da impressão em **100% (Tamanho real)**.
+
 # quemSouEu_LIBRAS
 
 ## Reprodução rápida por QR Code
 
 Os links permanentes existentes abrem o vídeo em um player que ocupa a área útil da janela, sem menu nem conteúdo extra. O botão Tela cheia ativa a tela cheia nativa quando suportada, pois navegadores exigem uma interação do usuário. O widget VLibras continua disponível nas páginas de navegação, mas não é carregado na rota de vídeo. A conexão com o Google Drive é iniciada antecipadamente. O tempo real de reprodução ainda depende do Drive, da conexão e das permissões. Não é necessário reimprimir os QR Codes se o domínio continuar o mesmo.
-
-## Player local sem interface do Drive
-Instale Python, FFmpeg (com ffprobe) e `python -m pip install gdown`. Execute `python baixar_videos.py` na raiz. O script usa os IDs originais de videos.js e gera 30 MP4 em midia/. Verifique permissões de compartilhamento e autorização para republicação. Confira os 30 vídeos antes de publicar. Não altere URLs dos QR Codes. Não publique arquivos maiores que 100 MiB no GitHub; se o volume ou tráfego for alto, use hospedagem de mídia dedicada. O botão de tela cheia requer interação do usuário. Os controles ficam fora do vídeo; a abertura do original é oferecida somente em caso de erro.

@@ -10,7 +10,11 @@
       // Inicie a conexão com o provedor antes de carregar a interface.
       if (new URLSearchParams(location.search).has('video') || new URLSearchParams(location.search).has('cartao') || new URLSearchParams(location.search).has('tipo')) {
         document.documentElement.classList.add('direct-request');
-
+        for (const origin of ['https://drive.google.com', 'https://accounts.google.com', 'https://www.gstatic.com']) {
+          const link = document.createElement('link');
+          link.rel = 'preconnect'; link.href = origin;
+          document.head.appendChild(link);
+        }
       }
     </script>
     <link rel="stylesheet" href="style.css">
@@ -374,15 +378,14 @@
               <span class="spinner" aria-hidden="true"></span>
               <span>Carregando vídeo em Libras...</span>
             </div>
-            <video id="video-player" playsinline preload="auto" aria-label="Vídeo em Libras" autoplay muted playsinline preload="auto"></video>
-            <div class="native-controls" aria-label="Controles do vídeo">
-              <button id="native-play" type="button" aria-label="Reproduzir">Reproduzir</button>
-              <input id="native-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do vídeo">
-              <span id="native-time">0:00 / 0:00</span>
-              <select id="native-speed" aria-label="Velocidade de reprodução">
-                <option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option>
-              </select>
-            </div>
+            <iframe
+              id="video-player"
+              title="Reprodutor de vídeo em Libras"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              allowfullscreen
+              loading="eager"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
           </div>
 
           <div id="video-fallback-alert" class="video-alert" role="status" hidden>
