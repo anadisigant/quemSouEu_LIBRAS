@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#51217E">
+    <title>Central de QR Codes | Quem sou eu? em Libras</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header class="topbar no-print">
+      <div class="container topbar-inner">
+        <a class="brand" href="./" aria-label="Voltar ao site Quem sou eu?">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="5" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="#FFFFFF"/>
+              <path d="M14 19v4M9.5 23h9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Quem sou eu?</strong>
+            <span class="brand-pill">Central de QR Codes</span>
+          </span>
+        </a>
+
+        <nav class="main-nav is-static" aria-label="Navegação da central">
+          <a class="nav-link" href="./">← Voltar ao site</a>
+          <a class="nav-link" href="cartoes.html">Cartões 7 × 7 cm</a>
+          <a class="nav-link" href="./#videos">Vídeos em Libras</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="main-container">
+      <section id="setup" class="board-surface qr-setup-card no-print" aria-labelledby="setup-titulo">
+        <div class="section-header left-align">
+          <span class="section-pill">30 códigos exclusivos para os cartões</span>
+          <h1 id="setup-titulo">Preparação e impressão dos QR Codes</h1>
+          <p>
+            Cada QR Code aponta para uma URL permanente do site (como <code>?video=nome-01</code>,
+            <code>?video=descricao-01</code> e <code>?video=uso-01</code>). Defina o endereço público
+            em HTTPS antes de baixar ou imprimir as etiquetas definitivas.
+          </p>
+        </div>
+
+        <div class="domain-config">
+          <label for="base">Endereço público da página inicial (HTTPS)</label>
+          <div class="domain-row">
+            <input
+              id="base"
+              type="url"
+              placeholder="https://seu-usuario.github.io/QuemSouEu_Libras/"
+              required
+            >
+            <button id="generate" class="btn btn-primary" type="button">Gerar 30 QR Codes</button>
+          </div>
+          <p id="feedback" class="setup-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="batch-actions">
+          <button id="download-zip-png" class="btn btn-primary" type="button" disabled>
+            Baixar todos em PNG (.zip)
+          </button>
+          <button id="download-zip-svg" class="btn btn-secondary" type="button" disabled>
+            Baixar todos em SVG (.zip)
+          </button>
+          <button id="print-qrs" class="btn btn-secondary" type="button" disabled>
+            Imprimir etiquetas (7 × 7 cm)
+          </button>
+          <a class="btn btn-secondary" href="cartoes.html">Abrir cartões prontos (7 × 7 cm)</a>
+        </div>
+
+        <div class="group-tabs qr-filter-tabs" role="tablist" aria-label="Filtrar QR Codes por grupo">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-qr-group="todos">
+            Todos <span class="count-badge">30</span>
+          </button>
+          <button type="button" class="tab-btn tab-lilas" role="tab" aria-selected="false" data-qr-group="nome">
+            Nome <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn tab-verde" role="tab" aria-selected="false" data-qr-group="descricao">
+            Descrição <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn tab-pessego" role="tab" aria-selected="false" data-qr-group="uso">
+            Uso <span class="count-badge">10</span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Grade dos 30 QR Codes">
+        <div id="qrs" class="qrgrid"></div>
+      </section>
+
+      <details class="board-surface editor-details no-print">
+        <summary>Avançado: editar links dos vídeos e exportar <code>videos.js</code></summary>
+        <div class="editor-inner">
+          <p>
+            Caso precise substituir algum link do Google Drive ou YouTube no futuro, atualize os campos abaixo,
+            exporte o novo <code>videos.js</code> e substitua o arquivo no repositório. Os QR Codes impressos não precisam mudar.
+          </p>
+          <div id="fields" class="editor-grid"></div>
+          <div class="editor-actions">
+            <button id="save" class="btn btn-primary" type="button">Exportar videos.js</button>
+            <p id="save-feedback" class="setup-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer no-print">
+      <div class="container footer-inner">
+        <div>
+          <strong>Quem sou eu? · Arquitetura de Computadores</strong>
+          <p>Geração local de QR Codes no navegador (sem envio de dados para serviços externos).</p>
+        </div>
+        <div class="footer-links">
+          <a href="./">Voltar ao site</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="videos.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="qr.js"></script>
+    <script defer src="professor.js"></script>
+  </body>
+</html>

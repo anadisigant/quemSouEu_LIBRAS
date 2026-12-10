@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#51217E">
+    <title>Cartões para Impressão (7 × 7 cm) | Quem sou eu? em Libras</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header class="topbar no-print">
+      <div class="container topbar-inner">
+        <a class="brand" href="./" aria-label="Voltar ao site Quem sou eu?">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="5" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="#FFFFFF"/>
+              <path d="M14 19v4M9.5 23h9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Quem sou eu?</strong>
+            <span class="brand-pill">Cartões 7 × 7 cm com QR Code</span>
+          </span>
+        </a>
+
+        <nav class="main-nav is-static" aria-label="Navegação dos cartões">
+          <a class="nav-link" href="./">← Voltar ao site</a>
+          <a class="nav-link" href="professor.html">Central de QR Codes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="main-container">
+      <section class="board-surface qr-setup-card no-print" aria-labelledby="cartoes-titulo">
+        <div class="section-header left-align">
+          <span class="section-pill">Prontos para impressão · 7 cm × 7 cm</span>
+          <h1 id="cartoes-titulo">Cartões físicos com QR Codes em Libras</h1>
+          <p>
+            Cada cartão mede <strong>7 cm × 7 cm</strong> na impressão e já inclui o QR Code exclusivo
+            para <code>https://anadisigant.github.io/quemSouEu_LIBRAS/</code>. Ao imprimir, mantenha a escala em
+            <strong>100% (Tamanho real)</strong>.
+          </p>
+        </div>
+
+        <div class="batch-actions">
+          <button id="print-cards" class="btn btn-primary" type="button">
+            Imprimir cartões (7 × 7 cm)
+          </button>
+          <a class="btn btn-secondary" href="professor.html">Baixar QR Codes avulsos (PNG / SVG)</a>
+        </div>
+
+        <div class="group-tabs qr-filter-tabs" role="tablist" aria-label="Filtrar tipos de cartões">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-deck="videos">
+            30 Cartões com QR <span class="count-badge">30</span>
+          </button>
+          <button type="button" class="tab-btn tab-lilas" role="tab" aria-selected="false" data-deck="nome">
+            Nome <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn tab-verde" role="tab" aria-selected="false" data-deck="descricao">
+            Descrição / Função <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn tab-pessego" role="tab" aria-selected="false" data-deck="uso">
+            Uso <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-deck="imagem">
+            Imagem <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-deck="categoria">
+            Categoria <span class="count-badge">10</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-deck="verso">
+            Versos <span class="count-badge">10</span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Grade de cartões para impressão">
+        <div id="cards-sheet" class="cards-sheet"></div>
+      </section>
+    </main>
+
+    <script defer src="videos.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="qr.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        const sheet = document.getElementById('cards-sheet');
+        const app = window.LibrasApp;
+        const cards = window.CARTOES || [];
+        const baseUrl = app.resolvePublicBaseUrl('quemsoueu_public_base_url');
+        let activeDeck = 'videos';
+
+        function buildVideoCard(card, groupId, headerClass, headerLabel, bodyHtml) {
+          const code = app.buildVideoCode(groupId, card.id);
+          const url = app.buildVideoUrl(baseUrl, groupId, card.id);
+          const qrSvg = window.LibrasQR.toSVG(url, {
+            margin: 3,
+            sizePx: 140,
+            fg: '#000000',
+            bg: '#FFFFFF',
+            label: `QR Code ${code}`
+          });
+
+          const el = document.createElement('article');
+          el.className = `print-card print-card-${groupId}`;
+          el.innerHTML = `
+            <div class="print-card-header ${headerClass}">
+              <span>${headerLabel}</span>
+              <span class="print-card-num">${card.id}</span>
+            </div>
+            <div class="print-card-body">${bodyHtml}</div>
+            <div class="print-card-qr">
+              <div class="print-qr-box">${qrSvg}</div>
+              <span class="print-qr-caption">Libras · ${code}</span>
+            </div>
+          `;
+          return el;
+        }
+
+        function buildStaticCard(card, variantClass, headerClass, headerLabel, bodyHtml) {
+          const el = document.createElement('article');
+          el.className = `print-card ${variantClass}`;
+          el.innerHTML = `
+            <div class="print-card-header ${headerClass}">
+              <span>${headerLabel}</span>
+              <span class="print-card-num">${card.id}</span>
+            </div>
+            <div class="print-card-body print-card-body-center">${bodyHtml}</div>
+          `;
+          return el;
+        }
+
+        function renderDeck() {
+          sheet.replaceChildren();
+          const decks = activeDeck === 'videos' ? ['nome', 'descricao', 'uso'] : [activeDeck];
+
+          for (const deck of decks) {
+            for (const card of cards) {
+              if (deck === 'nome') {
+                sheet.appendChild(
+                  buildVideoCard(
+                    card,
+                    'nome',
+                    'head-lilas',
+                    'NOME',
+                    `<span class="print-abc">ABC</span><strong class="print-title-lg">${card.nome}</strong>`
+                  )
+                );
+              } else if (deck === 'descricao') {
+                sheet.appendChild(
+                  buildVideoCard(
+                    card,
+                    'descricao',
+                    'head-verde',
+                    'FUNÇÃO / DESCRIÇÃO',
+                    `<p class="print-phrase">${card.frasesCartao.funcao}</p>`
+                  )
+                );
+              } else if (deck === 'uso') {
+                sheet.appendChild(
+                  buildVideoCard(
+                    card,
+                    'uso',
+                    'head-pessego',
+                    'USO',
+                    `<p class="print-phrase">${card.frasesCartao.uso}</p>`
+                  )
+                );
+              } else if (deck === 'imagem') {
+                sheet.appendChild(
+                  buildStaticCard(
+                    card,
+                    'print-card-imagem',
+                    'head-azul',
+                    'IMAGEM',
+                    `<div class="print-art-lg">${app.COMPONENT_SVGS[card.id] || ''}</div>`
+                  )
+                );
+              } else if (deck === 'categoria') {
+                sheet.appendChild(
+                  buildStaticCard(
+                    card,
+                    'print-card-categoria',
+                    'head-amarelo',
+                    'CATEGORIA',
+                    `<div class="print-cat-icon">${app.CATEGORY_SVGS[card.categoriaId] || ''}</div><strong class="print-title-md">${card.categoria.toUpperCase()}</strong>`
+                  )
+                );
+              } else if (deck === 'verso') {
+                const el = document.createElement('article');
+                el.className = 'print-card print-card-verso';
+                el.innerHTML = `
+                  <span class="verso-top">QUEM SOU EU?</span>
+                  <div class="verso-symbol">${app.cardBackBadgeSVG(card.simbolo, card.id)}</div>
+                  <span class="verso-bottom">COMPARE OS SÍMBOLOS</span>
+                `;
+                sheet.appendChild(el);
+              }
+            }
+          }
+        }
+
+        document.querySelectorAll('[data-deck]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeDeck = btn.dataset.deck;
+            document.querySelectorAll('[data-deck]').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
+            renderDeck();
+          });
+        });
+
+        document.getElementById('print-cards').addEventListener('click', () => window.print());
+        renderDeck();
+      });
+    </script>
+  </body>
+</html>

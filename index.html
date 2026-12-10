@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#51217E">
+    <meta name="description" content="Material complementar em Libras para o jogo físico Quem Sou Eu? — Arquitetura de Computadores.">
+    <title>Quem sou eu? | Arquitetura de Computadores em Libras</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./" aria-label="Quem sou eu? — Arquitetura de Computadores, voltar ao início">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="4" y="5" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="2.2" fill="#FFFFFF"/>
+              <path d="M14 19v4M9.5 23h9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Quem sou eu?</strong>
+            <span class="brand-pill">Arquitetura de Computadores</span>
+          </span>
+        </a>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+          aria-label="Abrir menu de navegação"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <nav id="nav-principal" class="main-nav" aria-label="Menu principal">
+          <a class="nav-link" href="#inicio" data-nav="inicio">Início</a>
+          <a class="nav-link" href="#como-jogar" data-nav="como-jogar">Como jogar</a>
+          <a class="nav-link" href="#videos" data-nav="videos">Vídeos em Libras</a>
+          <a class="nav-link" href="#sobre" data-nav="sobre">Sobre o projeto</a>
+          <a class="nav-link" href="cartoes.html">Cartões (7 × 7 cm)</a>
+          <a class="nav-link nav-link-accent" href="professor.html">QR Codes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal" class="main-container">
+      <div id="site-sections">
+        <section id="inicio" class="section hero-section" aria-labelledby="hero-titulo">
+          <div class="board-surface hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow-pill">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 13l3-3a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 0 2.8 0L20 8"/>
+                  <path d="M4 16c2 2.5 5 4 8.5 4 4.5 0 7.5-2.5 8.5-6"/>
+                </svg>
+                Apoio em Libras ao tabuleiro físico
+              </span>
+              <h1 id="hero-titulo">Aprenda Arquitetura de Computadores com autonomia</h1>
+              <p class="lead">
+                Este site acompanha os cartões físicos do jogo <strong>Quem sou eu?</strong>.
+                Escaneie o QR Code de qualquer cartão para assistir diretamente ao vídeo em Libras
+                ou explore os 30 vídeos organizados por Nome, Descrição e Uso.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#videos">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4"/>
+                  </svg>
+                  Ver vídeos em Libras (30)
+                </a>
+                <a class="btn btn-secondary" href="#como-jogar">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                  </svg>
+                  Como usar o tabuleiro
+                </a>
+              </div>
+              <ul class="hero-highlights" aria-label="Resumo do material disponível">
+                <li><strong>10</strong> componentes</li>
+                <li><strong>30</strong> vídeos em Libras</li>
+                <li><strong>30</strong> QR Codes exclusivos</li>
+              </ul>
+            </div>
+
+            <div class="hero-board-preview" aria-label="Representação visual das colunas do tabuleiro">
+              <div class="mini-board-title">
+                <span class="mini-pill-dark">Quadro do Tabuleiro</span>
+                <span class="mini-note">Compare os 4 cartões</span>
+              </div>
+              <div class="mini-columns">
+                <div class="mini-col mini-col-azul">
+                  <span class="mini-col-head">Imagem</span>
+                  <span class="mini-col-sub">Cartão visual</span>
+                </div>
+                <div class="mini-col mini-col-lilas">
+                  <span class="mini-col-head">Nome</span>
+                  <span class="mini-col-sub">10 vídeos em Libras</span>
+                </div>
+                <div class="mini-col mini-col-verde">
+                  <span class="mini-col-head">Descrição</span>
+                  <span class="mini-col-sub">10 vídeos de função</span>
+                </div>
+                <div class="mini-col mini-col-pessego">
+                  <span class="mini-col-head">Uso</span>
+                  <span class="mini-col-sub">10 vídeos práticos</span>
+                </div>
+              </div>
+              <div class="mini-board-footer">
+                <span class="mini-check mini-check-ok">✓ Igual: acertou</span>
+                <span class="mini-check mini-check-retry">↻ Diferente: tente novamente</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="como-jogar" class="section" aria-labelledby="como-jogar-titulo">
+          <div class="section-header">
+            <span class="section-pill">Dinâmica da atividade</span>
+            <h2 id="como-jogar-titulo">Como jogar no tabuleiro físico</h2>
+            <p>Siga os 3 passos do tabuleiro e utilize os QR Codes sempre que precisar rever um sinal ou explicação em Libras.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">1</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+                    <rect x="7" y="8" width="15" height="21" rx="3" fill="#EFEAF8"/>
+                    <rect x="18" y="11" width="15" height="21" rx="3" fill="#FFFFFF"/>
+                  </svg>
+                </span>
+              </div>
+              <h3>Escolha os cartões</h3>
+              <p>Observe a imagem do componente e selecione os cartões correspondentes de Nome, Função e Categoria ou Uso.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">2</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+                    <rect x="7" y="7" width="11" height="11" rx="2.5" fill="#CBE6FA"/>
+                    <rect x="22" y="7" width="11" height="11" rx="2.5" fill="#DCC9F2"/>
+                    <rect x="7" y="22" width="11" height="11" rx="2.5" fill="#BFE8DB"/>
+                    <rect x="22" y="22" width="11" height="11" rx="2.5" fill="#F6E5C9"/>
+                  </svg>
+                </span>
+              </div>
+              <h3>Complete o quadro</h3>
+              <p>Posicione cada cartão nos espaços do tabuleiro. Em caso de dúvida, aponte a câmera do celular para o QR Code do cartão.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">3</span>
+                <span class="step-icon step-icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="20" cy="20" r="13" fill="#E4F7EF"/>
+                    <path d="M14 20.5l4 4 8-9"/>
+                  </svg>
+                </span>
+              </div>
+              <h3>Confira o verso</h3>
+              <p>Vire os cartões e compare o número e a forma geométrica no verso. Símbolos iguais confirmam a associação correta.</p>
+            </article>
+          </div>
+
+          <div class="board-guide-grid">
+            <div class="board-surface board-visual-map">
+              <div class="board-map-head">
+                <span class="pill-dark">Espaços do tabuleiro</span>
+                <span>Confira o verso do cartão ao finalizar</span>
+              </div>
+              <div class="board-slots">
+                <div class="board-slot slot-azul">
+                  <div class="slot-head">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                      <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+                      <path d="M5 17l5-5 3.5 3.5 2.5-2.5 3 4"/>
+                    </svg>
+                    <strong>Imagem</strong>
+                  </div>
+                  <p>Ilustração do componente físico.</p>
+                </div>
+
+                <div class="board-slot slot-lilas">
+                  <div class="slot-head">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 13l3-3a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 0 2.8 0L20 8"/>
+                      <path d="M4 16c2 2.5 5 4 8.5 4 4.5 0 7.5-2.5 8.5-6"/>
+                    </svg>
+                    <strong>Nome (em Libras)</strong>
+                  </div>
+                  <p>Sinal e identificação do componente.</p>
+                </div>
+
+                <div class="board-slot slot-verde">
+                  <div class="slot-head">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="14" r="3"/>
+                      <circle cx="16.5" cy="8.5" r="2.2"/>
+                      <path d="M9 9v2M9 17v2M4 14h2M12 14h2M16.5 4.5v1.5M16.5 11v1.5"/>
+                    </svg>
+                    <strong>Função / Descrição</strong>
+                  </div>
+                  <p>O que o componente faz no computador.</p>
+                </div>
+
+                <div class="board-slot slot-amarelo">
+                  <div class="slot-head">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                      <polyline points="3 12.5 12 17.5 21 12.5"/>
+                      <polyline points="3 17 12 22 21 17"/>
+                    </svg>
+                    <strong>Categoria e Uso</strong>
+                  </div>
+                  <p>Classificação e exemplos práticos.</p>
+                </div>
+              </div>
+
+              <div class="board-verify-bar">
+                <span class="verify-pill verify-igual">✓ Igual — Associação correta</span>
+                <span class="verify-pill verify-diferente">↻ Diferente — Tente novamente</span>
+              </div>
+            </div>
+
+            <aside class="board-surface categories-panel" aria-labelledby="categorias-titulo">
+              <div class="categories-head">
+                <h3 id="categorias-titulo" class="pill-dark">Categorias do tabuleiro</h3>
+              </div>
+              <ul id="board-categories-list" class="category-legend"></ul>
+            </aside>
+          </div>
+        </section>
+
+        <section id="videos" class="section" aria-labelledby="videos-titulo">
+          <div class="section-header">
+            <span class="section-pill">Acervo completo</span>
+            <h2 id="videos-titulo">Vídeos em Libras</h2>
+            <p>Todos os 30 vídeos estão organizados por componente e divididos em três grupos: Nome, Descrição e Uso.</p>
+          </div>
+
+          <div class="videos-toolbar" role="region" aria-label="Filtros dos vídeos em Libras">
+            <div class="group-tabs" role="tablist" aria-label="Filtrar por grupo de vídeo">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-group="todos">
+                Todos os grupos <span class="count-badge">30</span>
+              </button>
+              <button type="button" class="tab-btn tab-lilas" role="tab" aria-selected="false" data-group="nome">
+                Nome <span class="count-badge">10</span>
+              </button>
+              <button type="button" class="tab-btn tab-verde" role="tab" aria-selected="false" data-group="descricao">
+                Descrição <span class="count-badge">10</span>
+              </button>
+              <button type="button" class="tab-btn tab-pessego" role="tab" aria-selected="false" data-group="uso">
+                Uso <span class="count-badge">10</span>
+              </button>
+            </div>
+
+            <div class="search-and-filter">
+              <div class="search-box">
+                <label class="sr-only" for="search-components">Buscar componente por nome ou número</label>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input
+                  id="search-components"
+                  type="search"
+                  placeholder="Buscar componente (ex.: CPU, RAM, 03)..."
+                  autocomplete="off"
+                >
+              </div>
+              <div id="category-filters" class="category-filters" role="group" aria-label="Filtrar por categoria do tabuleiro"></div>
+            </div>
+
+            <p id="videos-count" class="videos-count" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="catalog" class="catalog"></div>
+        </section>
+
+        <section id="sobre" class="section" aria-labelledby="sobre-titulo">
+          <div class="board-surface about-card">
+            <div class="about-grid">
+              <div>
+                <span class="section-pill">Acessibilidade e pedagogia</span>
+                <h2 id="sobre-titulo">Sobre o projeto</h2>
+                <p>
+                  O projeto <strong>Quem sou eu? — Arquitetura de Computadores</strong> apoia o ensino de conceitos
+                  básicos de hardware para estudantes surdos, unindo material tátil em sala de aula e explicações reais em Libras.
+                </p>
+                <p>
+                  Cada cartão físico conta com um QR Code exclusivo que abre diretamente o vídeo correspondente,
+                  preservando o foco visual no sinalizante e evitando distrações ou respostas antecipadas dos demais cartões.
+                </p>
+                <ul class="about-features">
+                  <li>30 vídeos reais em Libras (Nome, Descrição e Uso dos 10 componentes)</li>
+                  <li>Player responsivo com suporte a tela cheia e aviso caso o vídeo esteja restrito</li>
+                  <li>Navegação por teclado, alto contraste e suporte complementar do VLibras nos textos</li>
+                </ul>
+              </div>
+
+              <div class="about-qr-box">
+                <h3>Impressão e QR Codes dos cartões</h3>
+                <p>
+                  Professores e mediadores podem visualizar, copiar os links, baixar individualmente (PNG ou SVG) ou
+                  baixar todos os 30 QR Codes prontos para impressão na central do projeto.
+                </p>
+                <div class="about-qr-actions">
+                  <a class="btn btn-primary" href="professor.html">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1"/>
+                      <rect x="14" y="3" width="7" height="7" rx="1"/>
+                      <rect x="3" y="14" width="7" height="7" rx="1"/>
+                      <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/>
+                    </svg>
+                    Abrir central dos 30 QR Codes
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="detail" class="detail-view" hidden aria-labelledby="heading">
+        <div class="detail-topbar">
+          <a class="btn btn-ghost" href="./">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            Voltar ao início
+          </a>
+          <a class="btn btn-ghost" href="./#videos">Biblioteca de vídeos</a>
+        </div>
+
+        <article class="board-surface player-card">
+          <div class="player-meta-row">
+            <div class="player-badges">
+              <span id="detail-group-pill" class="group-pill"></span>
+              <span id="detail-code" class="code-pill"></span>
+            </div>
+            <div id="detail-back-symbol" class="detail-symbol" aria-hidden="true"></div>
+          </div>
+
+          <h1 id="heading" class="detail-heading"></h1>
+          <p id="instruction" class="detail-instruction"></p>
+
+          <div id="detail-card-cue" class="card-cue" hidden></div>
+
+          <div id="video-container" class="video-container" hidden>
+            <div id="video-loading" class="video-loading" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Carregando vídeo em Libras...</span>
+            </div>
+            <iframe
+              id="video-player"
+              title="Reprodutor de vídeo em Libras"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+
+          <div id="video-fallback-alert" class="video-alert" role="status" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v5M12 16h.01"/>
+            </svg>
+            <div>
+              <strong id="status-title">Atenção ao reprodutor</strong>
+              <p id="status"></p>
+            </div>
+          </div>
+
+          <div class="player-actions">
+            <a id="external" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
+              </svg>
+              Abrir vídeo no Google Drive
+            </a>
+            <button id="reload-video" class="btn btn-ghost" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <path d="M21 3v6h-6"/>
+              </svg>
+              Recarregar player
+            </button>
+          </div>
+
+          <details id="answer-spoiler" class="answer-spoiler" hidden>
+            <summary>Consultar identificação do componente</summary>
+            <div class="spoiler-body">
+              <div id="spoiler-illustration" class="spoiler-illustration"></div>
+              <div>
+                <p id="spoiler-name" class="spoiler-name"></p>
+                <p id="spoiler-category" class="spoiler-category"></p>
+              </div>
+            </div>
+          </details>
+
+          <div class="board-reminder">
+            <span class="reminder-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <rect x="6" y="7" width="14" height="20" rx="3" fill="#FFFFFF"/>
+                <rect x="16" y="9" width="14" height="20" rx="3" fill="#EFEAF8"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Volte ao tabuleiro físico</h2>
+              <p>Observe o vídeo em Libras, posicione o cartão correspondente no quadro e confira os símbolos no verso.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="invalid" class="detail-view" hidden aria-labelledby="invalid-titulo">
+        <div class="board-surface invalid-card">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#51217E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" fill="#EFEAF8"/>
+            <path d="M32 20v16M32 43h.02"/>
+          </svg>
+          <h1 id="invalid-titulo">Vídeo ou cartão não encontrado</h1>
+          <p>O código informado no link ou QR Code não corresponde a nenhum dos 30 vídeos disponíveis.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./#videos">Ir para Vídeos em Libras</a>
+            <a class="btn btn-secondary" href="./">Voltar ao início</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="qr-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span id="qr-modal-badge" class="group-pill"></span>
+            <h2 id="qr-modal-title">QR Code do vídeo</h2>
+          </div>
+          <button id="qr-modal-close" class="icon-close-btn" type="button" aria-label="Fechar janela do QR Code">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="qr-modal-domain-box" class="modal-domain-box" hidden>
+          <label for="qr-modal-base">Endereço público do site (HTTPS)</label>
+          <div class="domain-inline">
+            <input id="qr-modal-base" type="url" placeholder="https://seu-usuario.github.io/QuemSouEu_Libras/">
+            <button id="qr-modal-apply-base" class="btn btn-secondary" type="button">Atualizar</button>
+          </div>
+          <p id="qr-modal-domain-note" class="domain-note"></p>
+        </div>
+
+        <div class="qr-preview-box">
+          <div id="qr-modal-svg" class="qr-svg-wrap"></div>
+          <p id="qr-modal-url" class="qr-url-text"></p>
+        </div>
+
+        <p id="qr-modal-feedback" class="modal-feedback" role="status" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button id="qr-copy-link" class="btn btn-secondary" type="button">Copiar link</button>
+          <button id="qr-download-png" class="btn btn-primary" type="button">Baixar PNG</button>
+          <button id="qr-download-svg" class="btn btn-secondary" type="button">Baixar SVG</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Quem sou eu? · Arquitetura de Computadores</strong>
+          <p>Material educacional complementar em Libras para atividade física com cartões.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#videos">Vídeos em Libras</a>
+          <a href="professor.html">Central de QR Codes (Professor)</a>
+        </div>
+      </div>
+    </footer>
+
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+
+    <script defer src="videos.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="qr.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.VLibras && window.VLibras.Widget) {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+        }
+      });
+    </script>
+  </body>
+</html>
