@@ -33,3 +33,4 @@ Links antigos no formato `?cartao=01&tipo=nome` e `?cartao=01&tipo=funcao` tamb�
 1. Ative o **GitHub Pages** no repositório `anadisigant/quemSouEu_LIBRAS` (branch `main`, pasta `/ (root)`).
 2. Ao testar em aba anônima no endereço publicado, confirme que todos os 30 vídeos do Google Drive estão liberados para *"Qualquer pessoa com o link pode visualizar"*.
 3. Para imprimir os cartões ou etiquetas em **7 cm × 7 cm** a partir de `cartoes.html` ou `professor.html`, mantenha a escala da impressão em **100% (Tamanho real)**.
+# quemSouEu_LIBRAS
